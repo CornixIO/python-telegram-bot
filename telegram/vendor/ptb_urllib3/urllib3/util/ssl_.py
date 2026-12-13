@@ -40,8 +40,12 @@ _const_compare_digest = getattr(hmac, 'compare_digest',
 
 try:  # Test for SSL features
     import ssl
-    from ssl import wrap_socket, CERT_NONE, PROTOCOL_SSLv23
-    from ssl import HAS_SNI  # Has SNI?
+    from ssl import CERT_NONE, HAS_SNI, PROTOCOL_SSLv23
+except ImportError:
+    pass
+
+try:
+    from ssl import wrap_socket
 except ImportError:
     pass
 
